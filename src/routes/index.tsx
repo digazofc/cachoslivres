@@ -104,17 +104,17 @@ function Index() {
       <section className="relative bg-hero">
         <div className="pointer-events-none absolute inset-0 grid-lines opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-10 md:grid-cols-2 md:pt-16">
-          <div className="animate-rise">
+          <div className="animate-rise text-center md:text-left">
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Projeto Cachos Livres — Método #15</p>
-            <h1 className="mt-4 text-5xl leading-[0.95] text-espresso sm:text-6xl lg:text-7xl">
-              Volte pro seu cabelo <span className="font-script block text-6xl text-accent sm:text-7xl lg:text-8xl">cacheado natural</span>
+            <h1 className="mx-auto mt-4 max-w-[15ch] text-[clamp(2.35rem,8.5vw,4.5rem)] leading-[0.98] text-espresso md:mx-0 lg:text-7xl">
+              Volte pro seu cabelo <span className="font-script block text-[clamp(3rem,10vw,5rem)] leading-[1.05] text-accent lg:text-8xl">cacheado natural</span>
               em <span className="text-gradient">apenas 15 dias</span>
             </h1>
             <p className="mt-5 text-lg font-semibold">Sem produtos caros. Sem procedimentos caríssimos.</p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:mx-0">
               O plano caseiro, passo a passo, pra mulheres cacheadas e crespas que alisaram o cabelo e querem voltar pro natural. Em 15 dias você desperta a forma dos seus cachos, une a raiz com o comprimento e larga a chapinha de vez, usando o que já tem em casa ou produtos baratos de farmácia.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold md:justify-start">
               {["Sem produtos caros", "Sem salão", "Sem procedimentos caríssimos"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5">
                   <X className="size-4 text-destructive" /> {t}
@@ -124,7 +124,7 @@ function Index() {
                 <Check className="size-4" /> Só R$ 19,90
               </li>
             </ul>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col items-center md:items-start">
               <Cta>Quero meus cachos naturais de volta</Cta>
               <Micro />
             </div>
