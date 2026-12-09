@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, X, ShieldCheck, Smartphone, Lock, Sparkles, ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import ebook from "@/assets/ebook.png.asset.json";
@@ -86,13 +86,103 @@ const faq = [
 ] as const;
 
 function Index() {
+  const [showExitOffer, setShowExitOffer] = useState(false);
+  const exitShown = useRef(false);
+  const checkoutClicked = useRef(false);
+
   useEffect(() => {
     initPixel();
     track("ViewContent");
+
+    const revealOffer = () => {
+      if (exitShown.current || checkoutClicked.current) return;
+      exitShown.current = true;
+      setShowExitOffer(true);
+    };
+
+    const onMouseLeave = (event: MouseEvent) => {
+      if (event.clientY <= 0) revealOffer();
+    };
+    const onPageHide = () => {
+      // A oferta não é disparada no pagehide: navegadores não permitem
+      // abrir um modal confiável durante o descarregamento da página.
+    };
+
+    const onPopState = () => {
+      if (!exitShown.current) {
+        revealOffer();
+        window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
+      }
+    };
+
+    window.addEventListener("mouseout", onMouseLeave);
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("pagehide", onPageHide);
+
+    // Adiciona uma entrada de histórico para permitir a oferta ao voltar no celular.
+    window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
+
+    return () => {
+      window.removeEventListener("mouseout", onMouseLeave);
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("pagehide", onPageHide);
+    };
   }, []);
 
   return (
     <main className="overflow-x-hidden bg-background text-foreground">
+      {showExitOffer && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="exit-offer-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowExitOffer(false);
+          }}
+        >
+          <div className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/20 bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 p-6 text-center text-white shadow-2xl sm:p-8">
+            <button
+              type="button"
+              aria-label="Fechar oferta"
+              onClick={() => setShowExitOffer(false)}
+              className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-white/15 text-xl text-white transition hover:bg-white/25"
+            >×</button>
+            <p className="mb-3 inline-flex rounded-full border border-fuchsia-200/30 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-fuchsia-100">
+              Uma condição especial antes de você sair
+            </p>
+            <h2 id="exit-offer-title" className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
+              Espera! Que tal começar pagando ainda menos?
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
+              Você viu o Projeto Cachos Livres por R$ 19,90. Se o preço ainda era uma dúvida, liberamos uma condição especial para você começar agora.
+            </p>
+            <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 px-4 py-5">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Sua oferta especial</p>
+              <p className="mt-2 text-sm text-white/60 line-through">De R$ 97,00</p>
+              <p className="mt-1 text-6xl font-black tracking-tight text-white sm:text-7xl">R$ 12,50</p>
+              <p className="mt-2 text-xs text-white/75">Pagamento único • Acesso digital</p>
+            </div>
+            <a
+              href="https://pay.cakto.com.br/za5596c"
+              onClick={() => {
+                track("InitiateDownsellCheckout");
+                setShowExitOffer(false);
+              }}
+              className="mt-6 flex min-h-16 w-full items-center justify-center rounded-full bg-white px-5 py-4 text-base font-black uppercase leading-tight text-violet-950 shadow-[0_12px_32px_rgba(0,0,0,.28)] transition hover:-translate-y-0.5 hover:bg-fuchsia-50 sm:text-lg"
+            >
+              SIM! QUERO GARANTIR POR R$ 12,50 <ArrowRight className="ml-2 size-5 shrink-0" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setShowExitOffer(false)}
+              className="mt-4 text-xs font-medium text-white/65 underline underline-offset-4 hover:text-white"
+            >
+              Não, vou deixar essa condição passar
+            </button>
+          </div>
+        </div>
+      )}
       {/* Topo */}
       <div className="bg-gradient-to-r from-violet-800 via-purple-700 to-fuchsia-600 px-4 py-3 text-center text-[11px] font-extrabold uppercase tracking-[0.12em] text-white sm:text-sm">
         CONDIÇÃO ESPECIAL DE LANÇAMENTO • GUIA DIGITAL POR R$ 19,90
