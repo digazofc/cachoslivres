@@ -370,7 +370,7 @@ function Index() {
           </div>
           <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
 
-          <div className="mx-auto mt-10 max-w-md rounded-3xl bg-cream p-8 text-espresso shadow-2xl">
+          <div className="mx-auto mt-10 max-w-md rounded-3xl bg-white p-8 text-violet-950 shadow-2xl">
             <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
             <p className="mt-2 text-sm font-bold uppercase tracking-widest">Por apenas</p>
             <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
