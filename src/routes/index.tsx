@@ -348,7 +348,7 @@ function Index() {
       </section>
 
       {/* Oferta */}
-      <section id="oferta" className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-14 text-cream">
+      <section id="oferta" className="dark-promo bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-14 text-cream">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow>A conta que ninguém faz</Eyebrow>
           <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Quanto você já gastou pra esconder o cabelo com que nasceu?</h2>
@@ -403,7 +403,7 @@ function Index() {
       </section>
 
       {/* CTA final */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-16 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
+      <section className="dark-promo relative overflow-hidden bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-16 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
         <div className="mx-auto max-w-5xl">
           <Sparkles className="mx-auto size-8 text-accent" />
           <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.28em] text-accent">Seu próximo passo começa aqui</p>
@@ -437,7 +437,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 pb-10 text-center text-xs text-cream/70">
+      <footer className="dark-promo bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 pb-10 text-center text-xs text-cream/70">
         <p>© {new Date().getFullYear()} Projeto Cachos Livres. Produto digital. Resultados variam de acordo com cada cabelo e com a aplicação do plano.</p>
       </footer>
     </main>
