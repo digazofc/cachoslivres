@@ -88,14 +88,13 @@ const faq = [
 function Index() {
   const [showExitOffer, setShowExitOffer] = useState(false);
   const exitShown = useRef(false);
-  const checkoutClicked = useRef(false);
 
   useEffect(() => {
     initPixel();
     track("ViewContent");
 
     const revealOffer = () => {
-      if (exitShown.current || checkoutClicked.current) return;
+      if (exitShown.current) return;
       exitShown.current = true;
       setShowExitOffer(true);
     };
