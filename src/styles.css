@@ -374,3 +374,56 @@ html { scroll-behavior: smooth; }
     opacity: 1;
   }
 }
+
+
+/* Contraste explícito dos painéis promocionais escuros, inclusive quando o
+   aparelho está no modo claro. Evita que estilos globais de texto sobrescrevam
+   as cores claras desses blocos no final da página. */
+.dark-promo {
+  color: #fff !important;
+  color-scheme: dark;
+}
+.dark-promo :is(h1, h2, h3, p, li, span, blockquote, small, label) {
+  color: inherit;
+}
+.dark-promo :is(.text-cream, .text-cream\/70, .text-cream\/75, .text-cream\/80, .text-cream\/90) {
+  color: rgb(255 255 255 / .92) !important;
+}
+.dark-promo .text-accent {
+  color: oklch(0.86 0.16 315) !important;
+}
+.dark-promo .text-primary-foreground,
+.dark-promo .text-accent-foreground {
+  color: #fff !important;
+}
+.dark-promo .bg-card,
+.dark-promo .bg-card :is(p, span, h1, h2, h3, strong, b, small) {
+  color: var(--card-foreground) !important;
+}
+.dark-promo .bg-card .text-muted-foreground {
+  color: var(--muted-foreground) !important;
+}
+.dark-promo .bg-card .text-accent {
+  color: var(--accent) !important;
+}
+.dark-promo a {
+  color: #fff;
+}
+.dark-promo a.bg-cta,
+.dark-promo a.bg-accent {
+  color: #fff !important;
+}
+.dark-promo footer,
+footer.dark-promo {
+  color: rgb(255 255 255 / .86) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .dark-promo {
+    background-color: #32105f;
+    color: #fff !important;
+  }
+  .dark-promo :is(h1, h2, h3, p, li, span, blockquote, small, label) {
+    text-shadow: none;
+  }
+}
