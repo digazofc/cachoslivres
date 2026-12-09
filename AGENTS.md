@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Checkout URL and Meta Pixel live in src/lib/tracking.ts; Pixel activates only when VITE_META_PIXEL_ID is set. Why: one place to swap links/pixel for ad tests.
