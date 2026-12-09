@@ -119,8 +119,8 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --lilac: oklch(0.88 0.05 300);
-  --gradient-hero: radial-gradient(60% 60% at 80% 20%, oklch(0.8 0.1 305 / .55), transparent), linear-gradient(180deg, oklch(0.93 0.04 300), oklch(0.985 0.008 300));
-  --gradient-cta: linear-gradient(135deg, oklch(0.5 0.22 298), oklch(0.62 0.24 315));
+  --gradient-hero: radial-gradient(48% 52% at 88% 12%, oklch(0.82 0.16 335 / .38), transparent 72%), radial-gradient(42% 48% at 8% 28%, oklch(0.82 0.14 295 / .34), transparent 70%), linear-gradient(180deg, oklch(0.995 0.006 300), oklch(0.96 0.025 310));
+  --gradient-cta: linear-gradient(115deg, oklch(0.48 0.23 298), oklch(0.62 0.25 320), oklch(0.72 0.18 345));
 }
 
 .dark {
@@ -172,7 +172,7 @@
 
 @layer base {
   body { font-family: var(--font-sans); }
-  h1, h2, h3 { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: 0.01em; font-weight: 400; }
+  h1, h2, h3 { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: -0.015em; font-weight: 400; text-wrap: balance; }\n  h1 { line-height: .98; }\n  h2 { line-height: 1.04; }\n  p { text-wrap: pretty; }\n  img { max-width: 100%; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
@@ -185,3 +185,25 @@
 @utility bg-cta { background-image: var(--gradient-cta); }
 @utility text-gradient { background-image: var(--gradient-cta); background-clip: text; color: transparent; }
 @utility grid-lines { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; }
+
+/* Premium conversion-focused mobile polish */
+@layer components {
+  a[href*="cakto"] { min-height: 54px; }
+  section { scroll-margin-top: 1rem; }
+  section:not(.bg-espresso) article,
+  section:not(.bg-espresso) .rounded-2xl,
+  section:not(.bg-espresso) .rounded-3xl {
+    box-shadow: 0 14px 40px -28px oklch(0.42 0.2 300 / .42);
+  }
+}
+@media (max-width: 767px) {
+  body { -webkit-text-size-adjust: 100%; }
+  main { overflow-x: clip; }
+  h1 { letter-spacing: -.025em; }
+  h2 { letter-spacing: -.02em; }
+  p { line-height: 1.65; }
+  a[href] { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
