@@ -11,12 +11,11 @@ import depois2 from "@/assets/depois2.jpg.asset.json";
 import cliente1 from "@/assets/cliente1.jpg.asset.json";
 import cliente2 from "@/assets/cliente2.jpg.asset.json";
 import cliente3 from "@/assets/cliente3.jpg.asset.json";
-import cliente4 from "@/assets/cliente4.jpg.asset.json";
 import cliente5 from "@/assets/cliente5.jpg.asset.json";
 import cliente6 from "@/assets/cliente6.jpg.asset.json";
 import cliente7 from "@/assets/cliente7.jpg.asset.json";
 
-const depoimentos = [cliente1, cliente2, cliente3, cliente4, cliente5, cliente6, cliente7];
+const depoimentos = [cliente1, cliente2, cliente3, cliente5, cliente6, cliente7];
 import { CHECKOUT_URL, initPixel, track } from "@/lib/tracking";
 
 export const Route = createFileRoute("/")({
@@ -118,29 +117,25 @@ function Index() {
       setShowExitOffer(true);
     };
 
-    const onMouseLeave = (event: MouseEvent) => {
-      if (!event.relatedTarget && event.clientY <= 0) revealOffer();
+    // Só mostra a oferta quando a pessoa clicou em comprar, foi pro checkout e voltou.
+    const checkReturnFromCheckout = () => {
+      try {
+        if (sessionStorage.getItem("cachosCheckoutStartedAt")) {
+          sessionStorage.removeItem("cachosCheckoutStartedAt");
+          revealOffer();
+        }
+      } catch {
+        // Sem storage, a oferta não aparece.
+      }
     };
-    let lastHash = window.location.hash;
-    const onHashChange = () => { lastHash = window.location.hash; };
-    const onPopState = () => {
-      // Links internos (#oferta) também disparam popstate: ignora quando só o âncora mudou.
-      if (window.location.hash !== lastHash) { lastHash = window.location.hash; return; }
-      revealOffer();
-      window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
-    };
-
-    window.addEventListener("mouseout", onMouseLeave);
-    window.addEventListener("popstate", onPopState);
-    window.addEventListener("hashchange", onHashChange);
-
-    // Mantém uma entrada de histórico para detectar o botão voltar no celular.
-    window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
-
+    checkReturnFromCheckout();
+    const onPageShow = () => checkReturnFromCheckout();
+    const onVisible = () => { if (document.visibilityState === "visible") checkReturnFromCheckout(); };
+    window.addEventListener("pageshow", onPageShow);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
-      window.removeEventListener("mouseout", onMouseLeave);
-      window.removeEventListener("popstate", onPopState);
-      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("pageshow", onPageShow);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
