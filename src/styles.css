@@ -98,7 +98,7 @@
   --secondary-foreground: oklch(0.3 0.12 298);
   --muted: oklch(0.95 0.025 300);
   --muted-foreground: oklch(0.45 0.06 298);
-  --accent: oklch(0.66 0.2 305);
+  --accent: oklch(0.55 0.2 305);
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
@@ -298,5 +298,79 @@ html { scroll-behavior: smooth; }
   }
   .dark .text-muted-foreground {
     color: oklch(0.82 0.025 300);
+  }
+}
+
+
+/* Surface and control contrast across the complete landing page. */
+@layer base {
+  html {
+    color-scheme: light dark;
+    background: var(--background);
+  }
+  body, #root {
+    min-height: 100%;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  button, input, textarea, select {
+    color: var(--foreground);
+  }
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+  strong, b {
+    color: var(--accent);
+    font-weight: 800;
+  }
+}
+
+/* In dark appearance, keep all semantic text and surfaces on their paired tokens.
+   Intentional purple offer/exit panels remain dark with light text for emphasis. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shadow-soft: 0 20px 50px -20px oklch(0.04 0.025 298 / 0.72);
+  }
+  body, #root, main {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  .bg-background { background-color: var(--background) !important; }
+  .bg-card { background-color: var(--card) !important; }
+  .bg-secondary { background-color: var(--secondary) !important; }
+  .bg-muted { background-color: var(--muted) !important; }
+  .text-foreground { color: var(--foreground) !important; }
+  .text-card-foreground { color: var(--card-foreground) !important; }
+  .text-muted-foreground { color: var(--muted-foreground) !important; }
+  .text-espresso { color: var(--espresso) !important; }
+  .border-border { border-color: var(--border) !important; }
+  .border-input { border-color: var(--input) !important; }
+  input, textarea, select {
+    background-color: var(--card);
+    border-color: var(--input);
+    color: var(--foreground);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+}
+
+/* Light mode is explicit too: avoid inheriting dark browser form-control styling. */
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: light; }
+  body, #root { background-color: var(--background); color: var(--foreground); }
+  input, textarea, select {
+    background-color: var(--card);
+    border-color: var(--input);
+    color: var(--foreground);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
   }
 }
