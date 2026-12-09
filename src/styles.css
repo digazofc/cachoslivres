@@ -81,6 +81,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 1rem;
   --cream: oklch(0.99 0.006 300);
   --espresso: oklch(0.26 0.12 298);
@@ -162,35 +163,53 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
-/* Respecta automaticamente o tema do Android, iOS e navegador.
-   O atributo data-theme="light" permite uma futura preferência manual clara. */
+/* Tema automático: acompanha a preferência atual do Android, iOS, Windows e navegador.
+   Não depende de classe .dark adicionada por JavaScript. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     color-scheme: dark;
-    --cream: oklch(0.985 0.008 300);
+    --cream: oklch(0.97 0.012 300);
     --espresso: oklch(0.96 0.012 300);
-    --background: oklch(0.15 0.035 298);
+    --caramel: oklch(0.78 0.17 305);
+    --background: oklch(0.16 0.035 298);
     --foreground: oklch(0.96 0.012 300);
     --card: oklch(0.21 0.04 298);
     --card-foreground: oklch(0.96 0.012 300);
     --popover: oklch(0.21 0.04 298);
     --popover-foreground: oklch(0.96 0.012 300);
-    --primary: oklch(0.72 0.16 300);
+    --primary: oklch(0.76 0.16 300);
     --primary-foreground: oklch(0.16 0.04 298);
     --secondary: oklch(0.25 0.045 298);
     --secondary-foreground: oklch(0.94 0.015 300);
     --muted: oklch(0.25 0.045 298);
-    --muted-foreground: oklch(0.76 0.035 300);
-    --accent: oklch(0.72 0.19 310);
+    --muted-foreground: oklch(0.82 0.025 300);
+    --accent: oklch(0.78 0.17 310);
     --accent-foreground: oklch(0.14 0.035 298);
-    --border: oklch(0.42 0.035 300 / 0.65);
-    --input: oklch(0.42 0.035 300 / 0.75);
-    --ring: oklch(0.72 0.19 310);
+    --border: oklch(0.42 0.035 300 / 0.72);
+    --input: oklch(0.42 0.035 300 / 0.82);
+    --ring: oklch(0.78 0.17 310);
     --lilac: oklch(0.34 0.07 300);
-    --gradient-hero: radial-gradient(48% 52% at 88% 12%, oklch(0.42 0.13 335 / .24), transparent 72%), radial-gradient(42% 48% at 8% 28%, oklch(0.38 0.12 295 / .25), transparent 70%), linear-gradient(180deg, oklch(0.18 0.04 300), oklch(0.14 0.035 310));
+    --gradient-hero: radial-gradient(48% 52% at 88% 12%, oklch(0.42 0.13 335 / .24), transparent 72%), radial-gradient(42% 48% at 8% 28%, oklch(0.38 0.12 295 / .25), transparent 70%), linear-gradient(180deg, oklch(0.19 0.04 300), oklch(0.15 0.035 310));
+    --gradient-cta: linear-gradient(115deg, oklch(0.57 0.22 298), oklch(0.64 0.24 320), oklch(0.7 0.2 345));
   }
+
+  /* Reforça legibilidade em trechos com cores de texto explícitas. */
+  body { background: var(--background); color: var(--foreground); }
+  .text-muted-foreground { color: var(--muted-foreground) !important; }
+  .text-espresso { color: var(--espresso) !important; }
+  .text-foreground { color: var(--foreground) !important; }
+  .text-primary { color: var(--primary) !important; }
+  .bg-card { background-color: var(--card) !important; }
+  .bg-secondary { background-color: var(--secondary) !important; }
+  .bg-muted { background-color: var(--muted) !important; }
 }
 
+/* Preferência clara explícita: garante que voltar ao modo claro restaure a paleta clara. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+  }
+}
 @layer base {
   * {
     border-color: var(--color-border);
