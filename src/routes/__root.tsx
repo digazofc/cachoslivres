@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "color-scheme", content: "light dark" },
       { title: "Projeto Cachos Livres" },
       { name: "description", content: "Plano de 15 dias para voltar ao seu cabelo cacheado natural." },
       { name: "author", content: "Lovable" },
