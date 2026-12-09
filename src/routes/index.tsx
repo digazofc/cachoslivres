@@ -130,14 +130,14 @@ function Index() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <img src={hero.url} alt="Mulher brasileira com cachos naturais volumosos" fetchPriority="high" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] border border-white/70 bg-white/70 object-cover shadow-[0_28px_70px_-28px_rgba(91,33,182,.45)]" />
+            <img src={hero.url} alt="Mulher brasileira com cachos naturais volumosos" fetchPriority="high" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] border border-white/70 bg-white/70 object-cover shadow-[0_28px_70px_-28px_rgba(91,33,182,.45)]" />
             <img src={ebook.url} alt="E-book Projeto Cachos Livres em 15 dias" width={620} height={620} className="animate-floaty absolute -bottom-10 -left-6 w-44 drop-shadow-2xl sm:w-56 md:-left-14" />
           </div>
         </div>
       </section>
 
       {/* Dor */}
-      <section className="bg-espresso px-5 py-20 text-cream">
+      <section className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-20 text-cream">
         <div className="mx-auto max-w-3xl">
           <Eyebrow>Isso é com você?</Eyebrow>
           <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
@@ -243,7 +243,7 @@ function Index() {
       </section>
 
       {/* Oferta */}
-      <section id="oferta" className="bg-espresso px-5 py-20 text-cream">
+      <section id="oferta" className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-20 text-cream">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow>A conta que ninguém faz</Eyebrow>
           <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Quanto você já gastou pra esconder o cabelo com que nasceu?</h2>
@@ -313,7 +313,7 @@ function Index() {
       </section>
 
       {/* CTA final */}
-      <section className="relative bg-espresso px-5 py-24 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
+      <section className="relative bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-24 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
         <div className="mx-auto max-w-3xl">
           <Sparkles className="mx-auto size-8 text-accent" />
           <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
@@ -325,7 +325,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="bg-espresso px-5 pb-10 text-center text-xs text-cream/50">
+      <footer className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 pb-10 text-center text-xs text-cream/70">
         <p>© {new Date().getFullYear()} Projeto Cachos Livres. Produto digital. Resultados variam de acordo com cada cabelo e com a aplicação do plano.</p>
       </footer>
     </main>
