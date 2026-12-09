@@ -139,8 +139,23 @@ function Index() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
           <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
           <div>
-            <Eyebrow>Tudo o que você recebe</Eyebrow>
-            <h2 className="text-3xl font-bold sm:text-4xl">Um caminho completo, do primeiro lavado ao seu cacho definido.</h2>
+            <Eyebrow>Sua apostila de estudos</Eyebrow>
+            <h2 className="text-3xl font-bold sm:text-4xl">Um guia digital para consultar, estudar e colocar em prática.</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Você recebe uma apostila digital do Projeto Cachos Livres. Leia pelo celular, tablet ou computador, no seu ritmo, ou imprima uma cópia em casa para acompanhar os estudos, fazer anotações e praticar cada etapa.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-primary/15 bg-card p-4">
+                <Smartphone className="mb-2 size-6 text-primary" />
+                <p className="font-bold">Versão digital</p>
+                <p className="mt-1 text-sm text-muted-foreground">Acesse no celular e consulte sempre que precisar.</p>
+              </div>
+              <div className="rounded-2xl border border-primary/15 bg-card p-4">
+                <Check className="mb-2 size-6 text-primary" />
+                <p className="font-bold">Impressão opcional</p>
+                <p className="mt-1 text-sm text-muted-foreground">Imprima por conta própria para anotar e acompanhar as práticas.</p>
+              </div>
+            </div>
             <ul className="mt-8 space-y-4">
               {items.map(([t, d]) => (
                 <li key={t} className="flex gap-4">
@@ -216,7 +231,8 @@ function Index() {
               ["O método promete acabar com anos de transição em 15 dias?", "Os 15 dias são um plano inicial para organizar os cuidados e ensinar estratégias para lidar melhor com as duas texturas — não uma promessa de que todo o cabelo estará natural nesse prazo. A proposta é ajudar você a passar pela fase com mais confiança, opções de penteados e uma rotina possível."],
               ["Vou precisar cortar tudo?", "Não. Você pode fazer a transição aos poucos. O guia apresenta opções para você decidir o que faz sentido para seu cabelo e seu momento."],
               ["Preciso comprar produtos caros?", "Não. O material prioriza cuidados acessíveis e opções de farmácia e mercado. Você pode adaptar a rotina ao que já tem."],
-              ["Como recebo e onde posso acessar?", "O material é digital e chega por e-mail após a confirmação do pagamento. Você pode ler pelo celular, tablet ou computador."],
+              ["É ebook ou apostila? Posso imprimir?", "Você recebe uma apostila digital em formato de ebook. Pode ler no celular, tablet ou computador. Se preferir estudar no papel, pode imprimir sua própria cópia para acompanhar as etapas, fazer anotações e praticar. A impressão é opcional e feita por você; não enviamos material físico."],
+              ["Como recebo o material?", "Após a confirmação do pagamento, você recebe o acesso digital por e-mail e pode abrir em um dispositivo compatível."]
               ["E se eu não gostar?", "Você tem 7 dias de garantia para solicitar o reembolso pela plataforma de pagamento, conforme as condições do checkout."],
             ].map(([q, a]) => (
               <AccordionItem key={q} value={q} className="border-border">
@@ -255,11 +271,11 @@ function Index() {
             <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
             <p className="mt-2 text-sm font-bold uppercase tracking-widest">Por apenas</p>
             <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
-            <p className="mt-2 text-sm">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
+            <p className="mt-2 text-sm">Apostila digital • Leia no celular ou imprima para estudar • Pagamento único</p>
             <div className="mt-6"><Cta>Quero voltar pro meu cacheado por R$ 19,90</Cta></div>
             <div className="mt-5 flex justify-center gap-5 text-xs">
               <span className="inline-flex items-center gap-1"><Lock className="size-3.5" /> Pagamento seguro</span>
-              <span className="inline-flex items-center gap-1"><Smartphone className="size-3.5" /> Acesso imediato</span>
+              <span className="inline-flex items-center gap-1"><Smartphone className="size-3.5" /> Digital + impressão opcional</span>
             </div>
           </div>
         </div>
