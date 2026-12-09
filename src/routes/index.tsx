@@ -55,19 +55,17 @@ const pains = [
 ] as const;
 
 const phases = [
-  { days: "Dias 1 a 5", title: "Libertar o fio", text: "Fim da chapinha, do secador e da química. A lavagem certa e o resgate do fio alisado com o que você tem em casa.", result: "Seu cabelo para de piorar." },
-  { days: "Dias 6 a 10", title: "Despertar os cachos", text: "As técnicas caseiras que devolvem forma de cacho à parte alisada e fazem ela acompanhar a raiz: fitagem, dedoliss, texturização com tranças, bantu knots e bobs.", result: "Raiz e comprimento viram um cabelo só." },
-  { days: "Dias 11 a 15", title: "Assumir seu natural", text: "Sua rotina definitiva de finalização, o guia pra decidir o corte sem trauma e o plano pra nunca mais voltar pra progressiva.", result: "Você sai de casa com o cabelo com que nasceu." },
+  { days: "Dias 1 a 5", title: "Organizar", text: "Entenda seu cabelo, reduza agressões e comece uma rotina de cuidado para a raiz e o comprimento.", result: "Você sabe por onde começar." },
+  { days: "Dias 6 a 10", title: "Texturizar", text: "Aprenda fitagem, dedoliss e outras formas de valorizar a raiz natural enquanto lida com a parte alisada.", result: "Mais opções para arrumar as duas texturas." },
+  { days: "Dias 11 a 15", title: "Continuar", text: "Monte sua rotina e escolha se prefere cortar aos poucos ou seguir a transição sem pressa.", result: "Um plano possível para sua realidade." },
 ] as const;
 
 const items = [
-  ["Plano dia a dia de 15 dias", "você sabe exatamente o que fazer, sem achismo"],
-  ["Técnicas caseiras de texturização", "a parte alisada volta a ter forma de cacho"],
-  ["Guia do corte sem trauma", "cortar tudo, aos poucos ou não cortar: você decide sem medo"],
-  ["Receitas e cronograma capilar caseiro", "hidratação, nutrição e reconstrução com ingredientes de cozinha e farmácia"],
-  ["Lista de produtos baratos que funcionam", "chega de gastar com o que não serve"],
-  ["Finalização pra cada tipo", "ondulado, cacheado, crespo: definição que dura o dia todo"],
-  ["Plano anti-recaída", "o que fazer no dia em que bater vontade de alisar de novo"],
+  ["Plano prático de 15 dias", "uma rotina simples para começar sua transição"],
+  ["Cuidados para duas texturas", "como cuidar da raiz natural e do comprimento com química"],
+  ["Texturização e finalização", "formas de valorizar os cachos enquanto o cabelo cresce"],
+  ["Cronograma e produtos acessíveis", "cuidados possíveis com itens de farmácia e mercado"],
+  ["Guia de corte e continuidade", "decida se quer cortar agora ou fazer a transição aos poucos"],
 ] as const;
 
 const objections = [
@@ -97,7 +95,7 @@ function Index() {
     <main className="overflow-x-hidden bg-background text-foreground">
       {/* Topo */}
       <div className="bg-gradient-to-r from-violet-800 via-purple-700 to-fuchsia-600 px-4 py-3 text-center text-[11px] font-extrabold uppercase tracking-[0.12em] text-white sm:text-sm">
-        OFERTA ESPECIAL DE LANÇAMENTO • APROVEITE ENQUANTO ESTÁ DISPONÍVEL • R$ 19,90
+        CONDIÇÃO ESPECIAL DE LANÇAMENTO • GUIA DIGITAL POR R$ 19,90
       </div>
 
       {/* Hero */}
@@ -107,12 +105,12 @@ function Index() {
           <div className="animate-rise text-center md:text-left">
             <p className="mx-auto inline-flex rounded-full border border-primary/15 bg-white/80 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm md:mx-0 sm:text-xs">Projeto Cachos Livres • Método de 15 dias</p>
             <h1 className="mx-auto mt-4 max-w-[15ch] text-[clamp(2.35rem,8.5vw,4.5rem)] leading-[0.98] text-espresso md:mx-0 lg:text-7xl">
-              Recupere a beleza do seu <span className="font-script block text-[clamp(3.1rem,11vw,5.4rem)] leading-[1.02] text-accent lg:text-8xl">cabelo cacheado</span>
-              com um plano de <span className="text-gradient">15 dias</span>
+              Fez progressiva e quer voltar aos seus <span className="font-script block text-[clamp(3.1rem,11vw,5.4rem)] leading-[1.02] text-accent lg:text-8xl">cachos naturais?</span>
+              Comece com um plano de <span className="text-gradient">15 dias</span>
             </h1>
-            <p className="mt-5 text-base font-extrabold text-primary sm:text-lg">Sua jornada de volta ao natural começa com um passo de cada vez.</p>
+            <p className="mt-5 text-base font-extrabold text-primary sm:text-lg">Cuide da raiz que está crescendo e aprenda a lidar com as duas texturas sem desespero.</p>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:mx-0">
-              O plano caseiro, passo a passo, pra mulheres cacheadas e crespas que alisaram o cabelo e querem voltar pro natural. Em 15 dias você desperta a forma dos seus cachos, une a raiz com o comprimento e larga a chapinha de vez, usando o que já tem em casa ou produtos baratos de farmácia.
+              O guia é para quem ainda tem química de progressiva no comprimento e a raiz natural crescendo. Você aprende a cuidar das duas texturas, valorizar a raiz cacheada e escolher como fazer sua transição — sem depender de salão ou produtos caros.
             </p>
             <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold md:justify-start">
               {["Sem produtos caros", "Sem salão", "Sem procedimentos caríssimos"].map((t) => (
@@ -137,7 +135,7 @@ function Index() {
       </section>
 
       {/* O que recebe */}
-      <section className="px-5 py-20">
+      <section className="px-5 py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
           <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
           <div>
@@ -157,29 +155,8 @@ function Index() {
         </div>
       </section>
 
-      {/* Dor */}
-      <section className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-20 text-cream">
-        <div className="mx-auto max-w-3xl">
-          <Eyebrow>Isso é com você?</Eyebrow>
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
-            Você nasceu cacheada. Mas faz tanto tempo que alisa que já nem lembra como era.
-          </h2>
-          <ul className="mt-10 space-y-4">
-            {pains.map((p, i) => (
-              <li key={i} className="flex gap-4 rounded-2xl border border-cream/15 bg-cream/5 p-5 text-base leading-relaxed sm:text-lg">
-                <X className="mt-1 size-5 shrink-0 text-accent" />
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 font-script text-4xl  leading-snug">
-            "Você não precisa de mais um procedimento. Nem de mais um produto caro. Você precisa de um caminho. E é isso que ninguém te deu até agora."
-          </p>
-        </div>
-      </section>
-
       {/* Solução */}
-      <section className="px-5 py-20">
+      <section className="px-5 py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
           <img src={curls.url} alt="Mulher tocando seus cachos crespos naturais" loading="lazy" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]" />
           <div>
@@ -201,7 +178,7 @@ function Index() {
       </section>
 
       {/* Plano */}
-      <section className="bg-secondary px-5 py-20">
+      <section className="bg-secondary px-5 py-14">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <Eyebrow>O método</Eyebrow>
@@ -224,33 +201,25 @@ function Index() {
         </div>
       </section>
 
-      {/* Objeções */}
-      <section className="bg-muted px-5 py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow>"Mas e se…"</Eyebrow>
-            <h2 className="text-3xl font-bold sm:text-4xl">Tudo o que pode estar passando pela sua cabeça</h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {objections.map(([q, a]) => (
-              <div key={q} className="rounded-2xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_45px_-30px_rgba(124,58,237,.6)]">
-                <p className="font-script text-3xl ">"{q}"</p>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-secondary px-5 py-20">
+      {/* Dúvidas e objeções */}
+      <section className="bg-muted px-5 py-14">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
-          <Accordion type="single" collapsible className="mt-10">
-            {faq.map(([q, a]) => (
+          <div className="text-center">
+            <Eyebrow>Antes de começar</Eyebrow>
+            <h2 className="text-3xl font-bold sm:text-4xl">Suas dúvidas, respondidas sem enrolação</h2>
+          </div>
+          <Accordion type="single" collapsible className="mt-8">
+            {[
+              ["Ainda tenho progressiva no cabelo. O guia serve pra mim?", "Sim. Ele foi pensado justamente para quem ainda tem química no comprimento e a raiz natural está crescendo. Você aprende a cuidar das duas texturas. O guia não retira a química nem reverte o alisamento já feito."],
+              ["Meu cabelo vai ficar totalmente cacheado em 15 dias?", "Não existe promessa de reverter quimicamente o comprimento em 15 dias. O plano de 15 dias ensina cuidados, texturização e formas de valorizar a raiz natural durante a transição."],
+              ["Vou precisar cortar tudo?", "Não. Você pode fazer a transição aos poucos. O guia apresenta opções para você decidir o que faz sentido para seu cabelo e seu momento."],
+              ["Preciso comprar produtos caros?", "Não. O material prioriza cuidados acessíveis e opções de farmácia e mercado. Você pode adaptar a rotina ao que já tem."],
+              ["Como recebo e onde posso acessar?", "O material é digital e chega por e-mail após a confirmação do pagamento. Você pode ler pelo celular, tablet ou computador."],
+              ["E se eu não gostar?", "Você tem 7 dias de garantia para solicitar o reembolso pela plataforma de pagamento, conforme as condições do checkout."],
+            ].map(([q, a]) => (
               <AccordionItem key={q} value={q} className="border-border">
-                <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
+                <AccordionTrigger className="text-left text-base font-semibold sm:text-lg">{q}</AccordionTrigger>
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground">{a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -258,7 +227,7 @@ function Index() {
       </section>
 
       {/* Oferta */}
-      <section id="oferta" className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-20 text-cream">
+      <section id="oferta" className="bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-14 text-cream">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow>A conta que ninguém faz</Eyebrow>
           <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Quanto você já gastou pra esconder o cabelo com que nasceu?</h2>
@@ -278,7 +247,7 @@ function Index() {
               <span className="text-right">R$ 19,90, uma vez só</span>
             </div>
           </div>
-          <p className="mt-8 font-script text-3xl ">Menos que um lanche pra ter seus cachos de volta. Pra sempre.</p>
+          <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
 
           <div className="mx-auto mt-10 max-w-md rounded-3xl bg-cream p-8 text-espresso shadow-2xl">
             <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
@@ -295,7 +264,7 @@ function Index() {
       </section>
 
       {/* Garantia */}
-      <section className="px-5 py-20">
+      <section className="px-5 py-14">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 rounded-[2rem] border-2 border-accent/40 bg-card p-8 text-center sm:p-12 md:flex-row md:text-left">
           <div className="grid size-32 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
             <div className="text-center">
@@ -304,22 +273,22 @@ function Index() {
             </div>
           </div>
           <div>
-            <h2 className="text-3xl font-bold">Seus cachos de volta ou seu dinheiro de volta.</h2>
+            <h2 className="text-3xl font-bold">Conheça o guia por 7 dias, sem ficar no escuro.</h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Comece o plano hoje. Se em até 7 dias após a compra você sentir que o Projeto Cachos Livres não é pra você, peça o reembolso pela plataforma de pagamento e receba 100% do valor. Sem perguntas, sem burocracia. O risco é todo nosso.
+              Você tem 7 dias após a compra para conhecer o material. Se decidir que ele não é para você, pode solicitar o reembolso pela plataforma de pagamento, conforme a garantia informada no checkout.
             </p>
           </div>
         </div>
       </section>
 
       {/* CTA final */}
-      <section className="relative bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-24 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
+      <section className="relative bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-16 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
         <div className="mx-auto max-w-3xl">
           <Sparkles className="mx-auto size-8 text-accent" />
           <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
-            Daqui a 15 dias você pode estar marcando mais uma progressiva. <span className="italic text-accent">Ou se olhando no espelho com o cabelo com que nasceu.</span>
+            Chega de tentar resolver a transição no improviso. <span className="italic text-accent">Comece com um plano simples para cuidar do seu cabelo natural.</span>
           </h2>
-          <p className="mt-6 text-lg text-cream/80">Sem produtos caros. Sem procedimentos caríssimos. Só você, seus cachos e R$ 19,90.</p>
+          <p className="mt-6 text-lg text-cream/80">Para quem ainda tem progressiva no comprimento e quer cuidar da raiz natural. Acesso por R$ 19,90.</p>
           <div className="mt-10"><Cta dark>Eu escolho meus cachos naturais</Cta></div>
           <p className="mt-3 text-sm text-cream/60">Acesso imediato • Garantia de 7 dias • Pagamento seguro</p>
         </div>
