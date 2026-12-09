@@ -26,7 +26,7 @@ function Cta({ children, dark = false }: { children: ReactNode; dark?: boolean }
     <a
       href={CHECKOUT_URL}
       onClick={() => track("InitiateCheckout")}
-      className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-5 text-center text-base font-extrabold uppercase tracking-wide shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5 sm:w-auto sm:text-lg ${dark ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"}`}
+      className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-5 text-center text-base font-extrabold uppercase tracking-wide shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5 sm:w-auto sm:text-lg ${dark ? "bg-accent text-accent-foreground" : "bg-cta text-primary-foreground"}`}
     >
       {children}
       <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -43,7 +43,7 @@ function Micro({ className = "" }: { className?: string }) {
 }
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.25em] text-accent">{children}</p>;
+  return <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.3em] text-accent">{children}</p>;
 }
 
 const pains = [
@@ -101,12 +101,14 @@ function Index() {
       </div>
 
       {/* Hero */}
-      <section className="relative">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:grid-cols-2 md:pt-16">
+      <section className="relative bg-hero">
+        <div className="pointer-events-none absolute inset-0 grid-lines opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-10 md:grid-cols-2 md:pt-16">
           <div className="animate-rise">
-            <p className="font-serif text-lg italic text-accent">Projeto Cachos Livres</p>
-            <h1 className="mt-3 text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-              Volte pro seu cabelo cacheado natural em <span className="italic text-accent">apenas 15 dias.</span>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">Projeto Cachos Livres — Método #15</p>
+            <h1 className="mt-4 text-5xl leading-[0.95] text-espresso sm:text-6xl lg:text-7xl">
+              Volte pro seu cabelo <span className="font-script block text-6xl text-accent sm:text-7xl lg:text-8xl">cacheado natural</span>
+              em <span className="text-gradient">apenas 15 dias</span>
             </h1>
             <p className="mt-5 text-lg font-semibold">Sem produtos caros. Sem procedimentos caríssimos.</p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -149,7 +151,7 @@ function Index() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 font-serif text-2xl italic leading-snug">
+          <p className="mt-10 font-script text-4xl  leading-snug">
             "Você não precisa de mais um procedimento. Nem de mais um produto caro. Você precisa de um caminho. E é isso que ninguém te deu até agora."
           </p>
         </div>
@@ -170,7 +172,7 @@ function Index() {
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Dia a dia, você vai saber exatamente o que fazer: como parar de agredir o fio, como despertar a forma do cacho, como unir a raiz com o comprimento alisado e como montar uma rotina simples, barata, que cabe no seu bolso e na sua vida.
             </p>
-            <blockquote className="mt-8 border-l-4 border-accent pl-5 font-serif text-xl italic">
+            <blockquote className="mt-8 border-l-4 border-accent pl-5 font-script text-3xl ">
               Ninguém precisa te vender seus cachos. Eles já são seus. Você só precisa aprender a trazer eles de volta.
             </blockquote>
           </div>
@@ -187,11 +189,11 @@ function Index() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {phases.map((p, i) => (
               <article key={p.title} className="relative rounded-3xl bg-card p-7 shadow-[var(--shadow-soft)]">
-                <span className="font-serif text-6xl font-bold text-accent/30">0{i + 1}</span>
+                <span className="font-serif text-7xl text-gradient">0{i + 1}</span>
                 <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.2em] text-accent">{p.days}</p>
                 <h3 className="mt-2 text-2xl font-bold uppercase">{p.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{p.text}</p>
-                <p className="mt-5 border-t border-border pt-4 font-serif text-lg italic">{p.result}</p>
+                <p className="mt-5 border-t border-border pt-4 font-script text-2xl ">{p.result}</p>
               </article>
             ))}
           </div>
@@ -232,7 +234,7 @@ function Index() {
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {objections.map(([q, a]) => (
               <div key={q} className="rounded-2xl border border-border bg-card p-6">
-                <p className="font-serif text-xl italic">"{q}"</p>
+                <p className="font-script text-3xl ">"{q}"</p>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
               </div>
             ))}
@@ -256,17 +258,17 @@ function Index() {
                 <span className="text-right text-cream/70 line-through decoration-accent">{v}</span>
               </div>
             ))}
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 bg-accent px-5 py-5 font-extrabold text-accent-foreground">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 bg-cta px-5 py-5 font-extrabold text-accent-foreground">
               <span>Projeto Cachos Livres</span>
               <span className="text-right">R$ 19,90, uma vez só</span>
             </div>
           </div>
-          <p className="mt-8 font-serif text-xl italic">Menos que um lanche pra ter seus cachos de volta. Pra sempre.</p>
+          <p className="mt-8 font-script text-3xl ">Menos que um lanche pra ter seus cachos de volta. Pra sempre.</p>
 
           <div className="mx-auto mt-10 max-w-md rounded-3xl bg-cream p-8 text-espresso shadow-2xl">
             <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
             <p className="mt-2 text-sm font-bold uppercase tracking-widest">Por apenas</p>
-            <p className="font-serif text-6xl font-bold">R$ 19,90</p>
+            <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
             <p className="mt-2 text-sm">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
             <div className="mt-6"><Cta>Quero voltar pro meu cacheado por R$ 19,90</Cta></div>
             <div className="mt-5 flex justify-center gap-5 text-xs">
@@ -311,7 +313,7 @@ function Index() {
       </section>
 
       {/* CTA final */}
-      <section className="bg-espresso px-5 py-24 text-center text-cream">
+      <section className="relative bg-espresso px-5 py-24 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
         <div className="mx-auto max-w-3xl">
           <Sparkles className="mx-auto size-8 text-accent" />
           <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
