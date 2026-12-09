@@ -284,15 +284,37 @@ function Index() {
       </section>
 
       {/* CTA final */}
-      <section className="relative bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-16 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
-        <div className="mx-auto max-w-3xl">
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-16 text-center text-cream [background-image:radial-gradient(50%_60%_at_50%_0%,oklch(0.55_0.22_305/.5),transparent)]">
+        <div className="mx-auto max-w-5xl">
           <Sparkles className="mx-auto size-8 text-accent" />
-          <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
-            Chega de tentar resolver a transição no improviso. <span className="italic text-accent">Comece com um plano simples para cuidar do seu cabelo natural.</span>
+          <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.28em] text-accent">Seu próximo passo começa aqui</p>
+          <h2 className="mx-auto mt-4 max-w-4xl text-3xl font-bold leading-tight sm:text-5xl">
+            Chega de passar pela transição sem saber o que fazer.
+            <span className="mt-2 block italic text-accent">Você não precisa enfrentar essa fase no improviso.</span>
           </h2>
-          <p className="mt-6 text-lg text-cream/80">Para quem ainda tem progressiva no comprimento e quer cuidar da raiz natural. Acesso por R$ 19,90.</p>
-          <div className="mt-10"><Cta dark>Eu escolho meus cachos naturais</Cta></div>
-          <p className="mt-3 text-sm text-cream/60">Acesso imediato • Garantia de 7 dias • Pagamento seguro</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
+            Tenha um plano de 15 dias com cuidados, penteados e técnicas para lidar com a raiz natural e o comprimento com progressiva — no seu ritmo e sem precisar gastar com salão ou produtos caros.
+          </p>
+
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 items-center gap-3 sm:gap-5 md:grid-cols-[1fr_1fr_0.85fr]">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 shadow-xl">
+              <img src={hero.url} alt="Mulher com cabelos cacheados naturais" loading="lazy" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full object-cover" />
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 shadow-xl">
+              <img src={curls.url} alt="Cachos naturais definidos e volumosos" loading="lazy" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full object-cover" />
+            </div>
+            <div className="col-span-2 mx-auto w-full max-w-[190px] rounded-2xl border border-white/15 bg-white/10 p-3 shadow-xl md:col-span-1 md:max-w-none">
+              <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" decoding="async" width={620} height={620} className="mx-auto aspect-square w-full object-contain drop-shadow-2xl" />
+              <p className="mt-2 text-xs font-bold uppercase tracking-wider text-cream/90">Guia digital • Acesso imediato</p>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-white/15 bg-white/10 px-5 py-7 shadow-2xl backdrop-blur-sm">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cream/75">Comece hoje por apenas</p>
+            <p className="mt-2 font-serif text-6xl text-accent sm:text-7xl">R$ 19,90</p>
+            <div className="mt-7"><Cta dark>Quero começar meu plano de 15 dias</Cta></div>
+            <p className="mt-4 text-sm text-cream/70">Acesso imediato • Garantia de 7 dias • Pagamento seguro</p>
+          </div>
         </div>
       </section>
 
