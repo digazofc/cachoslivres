@@ -25,7 +25,14 @@ function Cta({ children, dark = false }: { children: ReactNode; dark?: boolean }
   return (
     <a
       href={CHECKOUT_URL}
-      onClick={() => track("InitiateCheckout")}
+      onClick={() => {
+        track("InitiateCheckout");
+        try {
+          sessionStorage.setItem("cachosCheckoutStartedAt", String(Date.now()));
+        } catch {
+          // A oferta de retorno continua disponível pelo botão voltar mesmo sem storage.
+        }
+      }}
       className={`group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-5 text-center text-base font-extrabold uppercase tracking-wide shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5 sm:w-auto sm:text-lg ${dark ? "bg-accent text-accent-foreground" : "bg-cta text-primary-foreground"}`}
     >
       {children}
@@ -102,29 +109,52 @@ function Index() {
     const onMouseLeave = (event: MouseEvent) => {
       if (event.clientY <= 0) revealOffer();
     };
-    const onPageHide = () => {
-      // A oferta não é disparada no pagehide: navegadores não permitem
-      // abrir um modal confiável durante o descarregamento da página.
+    const revealCheckoutReturn = () => {
+      try {
+        const startedAt = Number(sessionStorage.getItem("cachosCheckoutStartedAt") || 0);
+        if (startedAt && Date.now() - startedAt > 1500 && !exitShown.current) {
+          sessionStorage.removeItem("cachosCheckoutStartedAt");
+          revealOffer();
+          return true;
+        }
+      } catch {
+        // Navegação privada pode bloquear sessionStorage.
+      }
+      return false;
+    };
+
+    const onPageShow = () => {
+      revealCheckoutReturn();
+    };
+    const onFocus = () => {
+      revealCheckoutReturn();
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") revealCheckoutReturn();
     };
 
     const onPopState = () => {
-      if (!exitShown.current) {
+      if (!revealCheckoutReturn() && !exitShown.current) {
         revealOffer();
-        window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
       }
+      window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
     };
 
     window.addEventListener("mouseout", onMouseLeave);
     window.addEventListener("popstate", onPopState);
-    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
-    // Adiciona uma entrada de histórico para permitir a oferta ao voltar no celular.
+    // Mantém uma entrada de histórico para detectar o botão voltar no celular.
     window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
 
     return () => {
       window.removeEventListener("mouseout", onMouseLeave);
       window.removeEventListener("popstate", onPopState);
-      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
