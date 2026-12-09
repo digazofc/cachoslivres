@@ -97,7 +97,7 @@ function Index() {
     <main className="overflow-x-hidden bg-background text-foreground">
       {/* Topo */}
       <div className="bg-gradient-to-r from-violet-800 via-purple-700 to-fuchsia-600 px-4 py-3 text-center text-[11px] font-extrabold uppercase tracking-[0.12em] text-white sm:text-sm">
-        Plano de 15 dias pra quem fez progressiva • Só R$ 19,90
+        OFERTA ESPECIAL DE LANÇAMENTO • APROVEITE ENQUANTO ESTÁ DISPONÍVEL • R$ 19,90
       </div>
 
       {/* Hero */}
@@ -132,6 +132,27 @@ function Index() {
           <div className="relative mx-auto w-full max-w-sm md:max-w-none">
             <img src={hero.url} alt="Mulher brasileira com cachos naturais volumosos" fetchPriority="high" decoding="async" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] border border-white/70 bg-white/70 object-cover shadow-[0_28px_70px_-28px_rgba(91,33,182,.45)]" />
             <img src={ebook.url} alt="E-book Projeto Cachos Livres em 15 dias" width={620} height={620} className="animate-floaty absolute -bottom-10 -left-6 w-44 drop-shadow-2xl sm:w-56 md:-left-14" />
+          </div>
+        </div>
+      </section>
+
+      {/* O que recebe */}
+      <section className="px-5 py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
+          <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
+          <div>
+            <Eyebrow>Tudo o que você recebe</Eyebrow>
+            <h2 className="text-3xl font-bold sm:text-4xl">Um caminho completo, do primeiro lavado ao seu cacho definido.</h2>
+            <ul className="mt-8 space-y-4">
+              {items.map(([t, d]) => (
+                <li key={t} className="flex gap-4">
+                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                    <Check className="size-4" />
+                  </span>
+                  <p className="min-w-0 leading-relaxed"><b>{t}</b> <span className="text-muted-foreground">→ {d}</span></p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -188,7 +209,7 @@ function Index() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {phases.map((p, i) => (
-              <article key={p.title} className="relative rounded-3xl bg-card p-7 shadow-[var(--shadow-soft)]">
+              <article key={p.title} className="relative rounded-3xl bg-card p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_55px_-28px_rgba(124,58,237,.55)]">
                 <span className="font-serif text-7xl text-gradient">0{i + 1}</span>
                 <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.2em] text-accent">{p.days}</p>
                 <h3 className="mt-2 text-2xl font-bold uppercase">{p.title}</h3>
@@ -203,27 +224,6 @@ function Index() {
         </div>
       </section>
 
-      {/* O que recebe */}
-      <section className="px-5 py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
-          <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
-          <div>
-            <Eyebrow>Tudo o que você recebe</Eyebrow>
-            <h2 className="text-3xl font-bold sm:text-4xl">Um caminho completo, do primeiro lavado ao seu cacho definido.</h2>
-            <ul className="mt-8 space-y-4">
-              {items.map(([t, d]) => (
-                <li key={t} className="flex gap-4">
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-                    <Check className="size-4" />
-                  </span>
-                  <p className="min-w-0 leading-relaxed"><b>{t}</b> <span className="text-muted-foreground">→ {d}</span></p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Objeções */}
       <section className="bg-muted px-5 py-20">
         <div className="mx-auto max-w-5xl">
@@ -233,12 +233,27 @@ function Index() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {objections.map(([q, a]) => (
-              <div key={q} className="rounded-2xl border border-border bg-card p-6">
+              <div key={q} className="rounded-2xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_20px_45px_-30px_rgba(124,58,237,.6)]">
                 <p className="font-script text-3xl ">"{q}"</p>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-secondary px-5 py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
+          <Accordion type="single" collapsible className="mt-10">
+            {faq.map(([q, a]) => (
+              <AccordionItem key={q} value={q} className="border-border">
+                <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 
@@ -294,21 +309,6 @@ function Index() {
               Comece o plano hoje. Se em até 7 dias após a compra você sentir que o Projeto Cachos Livres não é pra você, peça o reembolso pela plataforma de pagamento e receba 100% do valor. Sem perguntas, sem burocracia. O risco é todo nosso.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-secondary px-5 py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-3xl font-bold sm:text-4xl">Perguntas frequentes</h2>
-          <Accordion type="single" collapsible className="mt-10">
-            {faq.map(([q, a]) => (
-              <AccordionItem key={q} value={q} className="border-border">
-                <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
         </div>
       </section>
 
