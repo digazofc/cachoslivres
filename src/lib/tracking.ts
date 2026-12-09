@@ -20,6 +20,12 @@ export function initPixel() {
   n("init", id); n("track", "PageView");
 }
 
-export function track(event: "ViewContent" | "InitiateCheckout" | "Purchase") {
-  window.fbq?.("track", event, { content_name: "Projeto Cachos Livres", value: PRICE, currency: "BRL" });
+export function track(event: "ViewContent" | "InitiateCheckout" | "Purchase" | "InitiateDownsellCheckout") {
+  const value = event === "InitiateDownsellCheckout" ? 12.5 : PRICE;
+  const pixelEvent = event === "InitiateDownsellCheckout" ? "InitiateCheckout" : event;
+  window.fbq?.("track", pixelEvent, {
+    content_name: event === "InitiateDownsellCheckout" ? "Projeto Cachos Livres - Downsell" : "Projeto Cachos Livres",
+    value,
+    currency: "BRL",
+  });
 }
