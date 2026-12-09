@@ -427,3 +427,71 @@ footer.dark-promo {
     text-shadow: none;
   }
 }
+
+
+/* FINAL FIX — legibilidade das últimas seções no modo claro.
+   Mantém os painéis roxos escuros, força texto claro neles e texto escuro
+   dentro do cartão branco da oferta. */
+@media (prefers-color-scheme: light) {
+  #oferta.dark-promo,
+  section.dark-promo,
+  footer.dark-promo {
+    color: #ffffff !important;
+    background-color: #32105f !important;
+  }
+
+  #oferta.dark-promo h1,
+  #oferta.dark-promo h2,
+  #oferta.dark-promo h3,
+  #oferta.dark-promo p,
+  #oferta.dark-promo span,
+  #oferta.dark-promo li,
+  #oferta.dark-promo b,
+  #oferta.dark-promo strong,
+  section.dark-promo h1,
+  section.dark-promo h2,
+  section.dark-promo h3,
+  section.dark-promo p,
+  section.dark-promo span,
+  section.dark-promo li,
+  footer.dark-promo p {
+    color: #ffffff !important;
+    opacity: 1;
+  }
+
+  #oferta.dark-promo .text-accent,
+  section.dark-promo .text-accent {
+    color: #f0abfc !important;
+  }
+
+  #oferta.dark-promo .bg-card,
+  #oferta.dark-promo .bg-card p,
+  #oferta.dark-promo .bg-card span,
+  #oferta.dark-promo .bg-card h1,
+  #oferta.dark-promo .bg-card h2,
+  #oferta.dark-promo .bg-card h3,
+  #oferta.dark-promo .bg-card b,
+  #oferta.dark-promo .bg-card strong {
+    color: #241238 !important;
+  }
+
+  #oferta.dark-promo .bg-card .text-accent,
+  #oferta.dark-promo .bg-card .text-gradient {
+    color: #7e22ce !important;
+    -webkit-text-fill-color: #7e22ce !important;
+    background-image: none !important;
+  }
+
+  #oferta.dark-promo .bg-card .text-card-foreground\/80,
+  #oferta.dark-promo .bg-card .text-card-foreground\/70 {
+    color: #51445f !important;
+  }
+
+  section.dark-promo .text-cream\/70,
+  section.dark-promo .text-cream\/75,
+  section.dark-promo .text-cream\/80,
+  section.dark-promo .text-cream\/90,
+  footer.dark-promo .text-cream\/70 {
+    color: #f3e8ff !important;
+  }
+}
