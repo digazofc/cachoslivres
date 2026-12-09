@@ -222,7 +222,7 @@ function Index() {
         <div className="pointer-events-none absolute inset-0 grid-lines opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 pb-16 pt-8 sm:px-6 md:grid-cols-2 md:gap-12 md:px-8 md:pb-24 md:pt-16">
           <div className="animate-rise text-center md:text-left">
-            <p className="mx-auto inline-flex rounded-full border border-primary/15 bg-white/80 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm md:mx-0 sm:text-xs">Projeto Cachos Livres • Método de 15 dias</p>
+            <p className="mx-auto inline-flex rounded-full border border-border bg-card/90 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-primary shadow-sm md:mx-0 sm:text-xs">Projeto Cachos Livres • Método de 15 dias</p>
             <h1 className="mx-auto mt-4 max-w-[15ch] text-[clamp(2.35rem,8.5vw,4.5rem)] leading-[0.98] text-espresso md:mx-0 lg:text-7xl">
               Fez progressiva e quer voltar aos seus <span className="font-script block text-[clamp(3.1rem,11vw,5.4rem)] leading-[1.02] text-accent lg:text-8xl">cachos naturais?</span>
               Comece com um plano de <span className="text-gradient">15 dias</span>
@@ -370,13 +370,13 @@ function Index() {
           </div>
           <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
 
-          <div className="mx-auto mt-10 max-w-md rounded-3xl bg-white p-8 text-violet-950 shadow-2xl">
+          <div className="mx-auto mt-10 max-w-md rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-2xl">
             <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
-            <p className="mt-2 text-sm font-bold uppercase tracking-widest">Por apenas</p>
+            <p className="mt-2 text-sm font-extrabold uppercase tracking-widest text-card-foreground">Por apenas</p>
             <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
-            <p className="mt-2 text-sm">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
+            <p className="mt-2 text-sm text-card-foreground/80">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
             <div className="mt-6"><Cta>Quero voltar pro meu cacheado por R$ 19,90</Cta></div>
-            <div className="mt-5 flex justify-center gap-5 text-xs">
+            <div className="mt-5 flex justify-center gap-5 text-xs text-card-foreground/80">
               <span className="inline-flex items-center gap-1"><Lock className="size-3.5" /> Pagamento seguro</span>
               <span className="inline-flex items-center gap-1"><Smartphone className="size-3.5" /> Acesso imediato</span>
             </div>
