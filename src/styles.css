@@ -175,7 +175,8 @@
   h1, h2, h3 { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: -0.015em; font-weight: 400; text-wrap: balance; }
   h1 { line-height: .98; }
   h2 { line-height: 1.04; }
-  p { text-wrap: pretty; }\n  img { max-width: 100%; }
+  p { text-wrap: pretty; }
+  img { max-width: 100%; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
