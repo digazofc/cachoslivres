@@ -5,6 +5,14 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import ebook from "@/assets/ebook.png.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import curls from "@/assets/curls.jpg.asset.json";
+import antes1 from "@/assets/antes1.jpg.asset.json";
+import antes2 from "@/assets/antes2.jpg.asset.json";
+import depois1 from "@/assets/depois1.jpg.asset.json";
+import depois2 from "@/assets/depois2.jpg.asset.json";
+import cliente1 from "@/assets/cliente1.jpg.asset.json";
+import cliente2 from "@/assets/cliente2.jpg.asset.json";
+import cliente3 from "@/assets/cliente3.jpg.asset.json";
+import cliente4 from "@/assets/cliente4.jpg.asset.json";
 import { CHECKOUT_URL, initPixel, track } from "@/lib/tracking";
 
 export const Route = createFileRoute("/")({
@@ -107,44 +115,20 @@ function Index() {
     };
 
     const onMouseLeave = (event: MouseEvent) => {
-      if (event.clientY <= 0) revealOffer();
+      if (!event.relatedTarget && event.clientY <= 0) revealOffer();
     };
-    const revealCheckoutReturn = () => {
-      try {
-        const startedAt = Number(sessionStorage.getItem("cachosCheckoutStartedAt") || 0);
-        if (startedAt && Date.now() - startedAt > 1500 && !exitShown.current) {
-          sessionStorage.removeItem("cachosCheckoutStartedAt");
-          revealOffer();
-          return true;
-        }
-      } catch {
-        // Navegação privada pode bloquear sessionStorage.
-      }
-      return false;
-    };
-
-    const onPageShow = () => {
-      revealCheckoutReturn();
-    };
-    const onFocus = () => {
-      revealCheckoutReturn();
-    };
-    const onVisibilityChange = () => {
-      if (document.visibilityState === "visible") revealCheckoutReturn();
-    };
-
+    let lastHash = window.location.hash;
+    const onHashChange = () => { lastHash = window.location.hash; };
     const onPopState = () => {
-      if (!revealCheckoutReturn() && !exitShown.current) {
-        revealOffer();
-      }
+      // Links internos (#oferta) também disparam popstate: ignora quando só o âncora mudou.
+      if (window.location.hash !== lastHash) { lastHash = window.location.hash; return; }
+      revealOffer();
       window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
     };
 
     window.addEventListener("mouseout", onMouseLeave);
     window.addEventListener("popstate", onPopState);
-    window.addEventListener("pageshow", onPageShow);
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("hashchange", onHashChange);
 
     // Mantém uma entrada de histórico para detectar o botão voltar no celular.
     window.history.pushState({ cachosExitOffer: true }, "", window.location.href);
@@ -152,9 +136,7 @@ function Index() {
     return () => {
       window.removeEventListener("mouseout", onMouseLeave);
       window.removeEventListener("popstate", onPopState);
-      window.removeEventListener("pageshow", onPageShow);
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("hashchange", onHashChange);
     };
   }, []);
 
@@ -316,6 +298,34 @@ function Index() {
           </div>
           <div className="mt-12 text-center">
             <Cta>Começar meu dia 1 agora</Cta>
+          </div>
+        </div>
+      </section>
+
+      {/* Antes e depois + cacheadas */}
+      <section className="px-5 py-14">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <Eyebrow>Antes e depois</Eyebrow>
+            <h2 className="text-3xl font-bold sm:text-5xl">Da progressiva aos <span className="font-script text-5xl text-accent sm:text-6xl">cachos</span></h2>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {[[antes1, depois1], [antes2, depois2]].map(([a, d], i) => (
+              <div key={i} className="grid grid-cols-2 gap-2 rounded-3xl bg-card p-2">
+                {[[a, "Antes"], [d, "Depois"]].map(([img, label]) => (
+                  <figure key={label as string} className="relative overflow-hidden rounded-2xl">
+                    <img src={(img as { url: string }).url} alt={`${label} da transição capilar`} loading="lazy" width={640} height={800} className="aspect-[4/5] w-full object-cover" />
+                    <figcaption className={`absolute left-2 top-2 rounded-full px-3 py-1 text-xs font-extrabold uppercase text-white ${label === "Antes" ? "bg-black/60" : "bg-cta"}`}>{label as string}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+          <h3 className="mt-14 text-center text-2xl font-bold sm:text-3xl">Mulheres que assumiram seus cachos</h3>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[cliente1, cliente2, cliente3, cliente4].map((c, i) => (
+              <img key={i} src={c.url} alt="Mulher com cachos naturais" loading="lazy" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            ))}
           </div>
         </div>
       </section>
