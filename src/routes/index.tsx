@@ -231,7 +231,7 @@ function Index() {
             <p className="mb-3 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary md:text-left">Mulheres que assumiram seus cachos</p>
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {depoimentos.map((c, i) => (
-                <img key={i} src={c.url} alt="Mulher com cachos naturais" loading={i < 3 ? "eager" : "lazy"} width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover" />
+                <img key={i} src={c.url} alt="Mulher com cachos naturais" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover" />
               ))}
             </div>
           </div>
@@ -241,7 +241,7 @@ function Index() {
       {/* O que recebe */}
       <section className="px-5 py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
-          <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" loading="lazy" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
+          <img src={ebook.url} alt="Capa do e-book Projeto Cachos Livres" width={620} height={620} className="mx-auto w-full max-w-sm drop-shadow-2xl" />
           <div>
             <Eyebrow>Tudo o que você recebe</Eyebrow>
             <h2 className="text-3xl font-bold sm:text-4xl">Um caminho completo, do primeiro lavado ao seu cacho definido.</h2>
@@ -262,7 +262,7 @@ function Index() {
       {/* Solução */}
       <section className="px-5 py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
-          <img src={curls.url} alt="Mulher tocando seus cachos crespos naturais" loading="lazy" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]" />
+          <img src={curls.url} alt="Mulher tocando seus cachos crespos naturais" width={896} height={1120} className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-[var(--shadow-soft)]" />
           <div>
             <Eyebrow>A virada</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
@@ -317,7 +317,7 @@ function Index() {
               <div key={i} className="grid grid-cols-2 gap-2 rounded-3xl bg-card p-2">
                 {[[a, "Antes"], [d, "Depois"]].map(([img, label]) => (
                   <figure key={label as string} className="relative overflow-hidden rounded-2xl">
-                    <img src={(img as { url: string }).url} alt={`${label} da transição capilar`} loading="lazy" width={640} height={800} className="aspect-[4/5] w-full object-cover" />
+                    <img src={(img as { url: string }).url} alt={`${label} da transição capilar`} width={640} height={800} className="aspect-[4/5] w-full object-cover" />
                     <figcaption className={`absolute left-2 top-2 rounded-full px-3 py-1 text-xs font-extrabold uppercase text-white ${label === "Antes" ? "bg-black/60" : "bg-cta"}`}>{label as string}</figcaption>
                   </figure>
                 ))}
@@ -378,7 +378,7 @@ function Index() {
           <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
 
           <div className="mx-auto mt-10 max-w-md rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-2xl">
-            <img src={ebook.url} alt="" loading="lazy" width={620} height={620} className="mx-auto -mt-20 w-40" />
+            <img src={ebook.url} alt="" width={620} height={620} className="mx-auto -mt-20 w-40" />
             <p className="mt-2 text-sm font-extrabold uppercase tracking-widest text-card-foreground">Por apenas</p>
             <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
             <p className="mt-2 text-sm text-card-foreground/80">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
