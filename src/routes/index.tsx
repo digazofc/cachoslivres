@@ -348,7 +348,7 @@ function Index() {
               ["Como recebo e onde posso acessar?", "O material é digital e chega por e-mail após a confirmação do pagamento. Você pode ler pelo celular, tablet ou computador."],
               ["E se eu não gostar?", "Você tem 7 dias de garantia para solicitar o reembolso pela plataforma de pagamento, conforme as condições do checkout."],
             ].map(([q, a]) => (
-              <AccordionItem key={q} value={q} className="border-border">
+              <AccordionItem key={q} value={q ?? ""} className="border-border">
                 <AccordionTrigger className="text-left text-base font-semibold sm:text-lg">{q}</AccordionTrigger>
                 <AccordionContent className="text-base leading-relaxed text-muted-foreground">{a}</AccordionContent>
               </AccordionItem>
