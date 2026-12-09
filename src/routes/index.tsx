@@ -8,6 +8,8 @@ import antes1 from "@/assets/antes1.jpg.asset.json";
 import antes2 from "@/assets/antes2.jpg.asset.json";
 import depois1 from "@/assets/depois1.jpg.asset.json";
 import depois2 from "@/assets/depois2.jpg.asset.json";
+import antes3 from "@/assets/antes3.jpg.asset.json";
+import depois3 from "@/assets/depois3.jpg.asset.json";
 import cliente1 from "@/assets/cliente1.jpg.asset.json";
 import cliente2 from "@/assets/cliente2.jpg.asset.json";
 import cliente3 from "@/assets/cliente3.jpg.asset.json";
@@ -239,6 +241,101 @@ function Index() {
                 <img key={i} src={c.url} alt="Mulher com cachos naturais" width={640} height={800} className="aspect-[4/5] w-full rounded-2xl object-cover" />
               ))}
             </div>
+            <p className="mb-3 mt-8 text-center font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary md:text-left">Antes e depois</p>
+            <div className="mt-3 grid gap-3">
+            {[[antes1, depois1], [antes2, depois2], [antes3, depois3]].map(([a, d], i) => (
+              <div key={i} className="grid grid-cols-2 gap-2 rounded-3xl bg-card p-2">
+                {[[a, "Antes"], [d, "Depois"]].map(([img, label]) => (
+                  <figure key={label as string} className="relative overflow-hidden rounded-2xl">
+                    <img src={(img as { url: string }).url} alt={`${label} da transição capilar`} width={640} height={800} className="aspect-[4/5] w-full object-cover" />
+                    <figcaption className={`absolute left-2 top-2 rounded-full px-3 py-1 text-xs font-extrabold uppercase text-white ${label === "Antes" ? "bg-black/60" : "bg-cta"}`}>{label as string}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Oferta */}
+      <section id="oferta" className="dark-promo bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-14 text-cream">
+        <div className="mx-auto max-w-3xl text-center">
+          <Eyebrow>A conta que ninguém faz</Eyebrow>
+          <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Quanto você já gastou pra esconder o cabelo com que nasceu?</h2>
+          <div className="mt-10 overflow-hidden rounded-3xl border border-cream/15 text-left">
+            {[
+              ["Uma progressiva", "R$ 150 a R$ 300 (a cada 3 meses)"],
+              ["Kit \"transição\" de marca", "R$ 120+"],
+              ["Corte e tratamento em salão especializado", "R$ 200+"],
+            ].map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-cream/15 px-5 py-4">
+                <span className="min-w-0">{k}</span>
+                <span className="text-right text-cream/70 line-through decoration-accent">{v}</span>
+              </div>
+            ))}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 bg-cta px-5 py-5 font-extrabold text-accent-foreground">
+              <span>Projeto Cachos Livres</span>
+              <span className="text-right">R$ 19,90, uma vez só</span>
+            </div>
+          </div>
+          <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
+
+          <div className="mx-auto mt-10 max-w-md rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-2xl">
+            <img src={ebook.url} alt="" width={620} height={620} className="mx-auto -mt-20 w-40" />
+            <p className="mt-2 text-sm font-extrabold uppercase tracking-widest text-card-foreground">Por apenas</p>
+            <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
+            <p className="mt-2 text-sm text-card-foreground/80">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
+            <div className="mt-6"><Cta>Quero voltar pro meu cacheado por R$ 19,90</Cta></div>
+            <div className="mt-5 flex justify-center gap-5 text-xs text-card-foreground/80">
+              <span className="inline-flex items-center gap-1"><Lock className="size-3.5" /> Pagamento seguro</span>
+              <span className="inline-flex items-center gap-1"><Smartphone className="size-3.5" /> Acesso imediato</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dúvidas e objeções */}
+      <section className="bg-muted px-5 py-14">
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center">
+            <Eyebrow>Antes de começar</Eyebrow>
+            <h2 className="text-3xl font-bold sm:text-4xl">Suas dúvidas, respondidas sem enrolação</h2>
+          </div>
+          <Accordion type="single" collapsible className="mt-8">
+            {[
+              ["Ainda tenho progressiva no cabelo. O guia serve pra mim?", "Sim. Ele foi pensado justamente para quem ainda tem química no comprimento e a raiz natural está crescendo. Você aprende a cuidar das duas texturas. O guia não retira a química nem reverte o alisamento já feito."],
+              ["O que vou aprender nos primeiros 15 dias?", "Você vai aprender estratégias para atravessar o começo da transição com menos transtornos: penteados para disfarçar a diferença entre raiz e comprimento, técnicas de texturização e finalização, receitas e cuidados práticos para valorizar a curvatura natural que está crescendo."],
+              ["Em 30 a 90 dias já posso ver meus cachos?", "Com uma rotina consistente, algumas pessoas podem notar evolução na saúde, definição e aparência da raiz natural ao longo de 30 a 90 dias. O guia reúne cuidados e estratégias para ajudar você a aproveitar melhor essa fase e tornar a transição mais prática. Cada cabelo responde de um jeito: a parte que recebeu progressiva não volta a ser natural apenas com receitas ou cuidados, e a transição completa depende do crescimento e da decisão de cortar a parte alisada."],
+              ["O método promete acabar com anos de transição em 15 dias?", "Os 15 dias são um plano inicial para organizar os cuidados e ensinar estratégias para lidar melhor com as duas texturas — não uma promessa de que todo o cabelo estará natural nesse prazo. A proposta é ajudar você a passar pela fase com mais confiança, opções de penteados e uma rotina possível."],
+              ["Vou precisar cortar tudo?", "Não. Você pode fazer a transição aos poucos. O guia apresenta opções para você decidir o que faz sentido para seu cabelo e seu momento."],
+              ["Preciso comprar produtos caros?", "Não. O material prioriza cuidados acessíveis e opções de farmácia e mercado. Você pode adaptar a rotina ao que já tem."],
+              ["Como recebo e onde posso acessar?", "O material é digital e chega por e-mail após a confirmação do pagamento. Você pode ler pelo celular, tablet ou computador."],
+              ["E se eu não gostar?", "Você tem 7 dias de garantia para solicitar o reembolso pela plataforma de pagamento, conforme as condições do checkout."],
+            ].map(([q, a]) => (
+              <AccordionItem key={q} value={q ?? ""} className="border-border">
+                <AccordionTrigger className="text-left text-base font-semibold sm:text-lg">{q}</AccordionTrigger>
+                <AccordionContent className="text-base leading-relaxed text-muted-foreground">{a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Garantia */}
+      <section className="px-5 py-14">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 rounded-[2rem] border-2 border-accent/40 bg-card p-8 text-center sm:p-12 md:flex-row md:text-left">
+          <div className="grid size-32 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+            <div className="text-center">
+              <ShieldCheck className="mx-auto size-10" />
+              <p className="mt-1 text-xs font-extrabold uppercase">7 dias</p>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-3xl font-bold">Conheça o guia por 7 dias, sem ficar no escuro.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Você tem 7 dias após a compra para conhecer o material. Se decidir que ele não é para você, pode solicitar o reembolso pela plataforma de pagamento, conforme a garantia informada no checkout.
+            </p>
           </div>
         </div>
       </section>
@@ -306,110 +403,6 @@ function Index() {
           </div>
           <div className="mt-12 text-center">
             <Cta>Começar meu dia 1 agora</Cta>
-          </div>
-        </div>
-      </section>
-
-      {/* Antes e depois + cacheadas */}
-      <section className="px-5 py-14">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
-            <Eyebrow>Antes e depois</Eyebrow>
-            <h2 className="text-3xl font-bold sm:text-5xl">Da progressiva aos <span className="font-script text-5xl text-accent sm:text-6xl">cachos</span></h2>
-          </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {[[antes1, depois1], [antes2, depois2]].map(([a, d], i) => (
-              <div key={i} className="grid grid-cols-2 gap-2 rounded-3xl bg-card p-2">
-                {[[a, "Antes"], [d, "Depois"]].map(([img, label]) => (
-                  <figure key={label as string} className="relative overflow-hidden rounded-2xl">
-                    <img src={(img as { url: string }).url} alt={`${label} da transição capilar`} width={640} height={800} className="aspect-[4/5] w-full object-cover" />
-                    <figcaption className={`absolute left-2 top-2 rounded-full px-3 py-1 text-xs font-extrabold uppercase text-white ${label === "Antes" ? "bg-black/60" : "bg-cta"}`}>{label as string}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Dúvidas e objeções */}
-      <section className="bg-muted px-5 py-14">
-        <div className="mx-auto max-w-3xl">
-          <div className="text-center">
-            <Eyebrow>Antes de começar</Eyebrow>
-            <h2 className="text-3xl font-bold sm:text-4xl">Suas dúvidas, respondidas sem enrolação</h2>
-          </div>
-          <Accordion type="single" collapsible className="mt-8">
-            {[
-              ["Ainda tenho progressiva no cabelo. O guia serve pra mim?", "Sim. Ele foi pensado justamente para quem ainda tem química no comprimento e a raiz natural está crescendo. Você aprende a cuidar das duas texturas. O guia não retira a química nem reverte o alisamento já feito."],
-              ["O que vou aprender nos primeiros 15 dias?", "Você vai aprender estratégias para atravessar o começo da transição com menos transtornos: penteados para disfarçar a diferença entre raiz e comprimento, técnicas de texturização e finalização, receitas e cuidados práticos para valorizar a curvatura natural que está crescendo."],
-              ["Em 30 a 90 dias já posso ver meus cachos?", "Com uma rotina consistente, algumas pessoas podem notar evolução na saúde, definição e aparência da raiz natural ao longo de 30 a 90 dias. O guia reúne cuidados e estratégias para ajudar você a aproveitar melhor essa fase e tornar a transição mais prática. Cada cabelo responde de um jeito: a parte que recebeu progressiva não volta a ser natural apenas com receitas ou cuidados, e a transição completa depende do crescimento e da decisão de cortar a parte alisada."],
-              ["O método promete acabar com anos de transição em 15 dias?", "Os 15 dias são um plano inicial para organizar os cuidados e ensinar estratégias para lidar melhor com as duas texturas — não uma promessa de que todo o cabelo estará natural nesse prazo. A proposta é ajudar você a passar pela fase com mais confiança, opções de penteados e uma rotina possível."],
-              ["Vou precisar cortar tudo?", "Não. Você pode fazer a transição aos poucos. O guia apresenta opções para você decidir o que faz sentido para seu cabelo e seu momento."],
-              ["Preciso comprar produtos caros?", "Não. O material prioriza cuidados acessíveis e opções de farmácia e mercado. Você pode adaptar a rotina ao que já tem."],
-              ["Como recebo e onde posso acessar?", "O material é digital e chega por e-mail após a confirmação do pagamento. Você pode ler pelo celular, tablet ou computador."],
-              ["E se eu não gostar?", "Você tem 7 dias de garantia para solicitar o reembolso pela plataforma de pagamento, conforme as condições do checkout."],
-            ].map(([q, a]) => (
-              <AccordionItem key={q} value={q ?? ""} className="border-border">
-                <AccordionTrigger className="text-left text-base font-semibold sm:text-lg">{q}</AccordionTrigger>
-                <AccordionContent className="text-base leading-relaxed text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
-      {/* Oferta */}
-      <section id="oferta" className="dark-promo bg-gradient-to-br from-violet-950 via-purple-900 to-fuchsia-900 px-5 py-14 text-cream">
-        <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow>A conta que ninguém faz</Eyebrow>
-          <h2 className="text-3xl font-bold leading-tight sm:text-5xl">Quanto você já gastou pra esconder o cabelo com que nasceu?</h2>
-          <div className="mt-10 overflow-hidden rounded-3xl border border-cream/15 text-left">
-            {[
-              ["Uma progressiva", "R$ 150 a R$ 300 (a cada 3 meses)"],
-              ["Kit \"transição\" de marca", "R$ 120+"],
-              ["Corte e tratamento em salão especializado", "R$ 200+"],
-            ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 border-b border-cream/15 px-5 py-4">
-                <span className="min-w-0">{k}</span>
-                <span className="text-right text-cream/70 line-through decoration-accent">{v}</span>
-              </div>
-            ))}
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 bg-cta px-5 py-5 font-extrabold text-accent-foreground">
-              <span>Projeto Cachos Livres</span>
-              <span className="text-right">R$ 19,90, uma vez só</span>
-            </div>
-          </div>
-          <p className="mt-8 font-script text-3xl ">Um primeiro passo acessível para cuidar da sua transição com mais segurança.</p>
-
-          <div className="mx-auto mt-10 max-w-md rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-2xl">
-            <img src={ebook.url} alt="" width={620} height={620} className="mx-auto -mt-20 w-40" />
-            <p className="mt-2 text-sm font-extrabold uppercase tracking-widest text-card-foreground">Por apenas</p>
-            <p className="font-serif text-7xl text-gradient">R$ 19,90</p>
-            <p className="mt-2 text-sm text-card-foreground/80">Pagamento único • Acesso imediato no celular • Seu pra sempre</p>
-            <div className="mt-6"><Cta>Quero voltar pro meu cacheado por R$ 19,90</Cta></div>
-            <div className="mt-5 flex justify-center gap-5 text-xs text-card-foreground/80">
-              <span className="inline-flex items-center gap-1"><Lock className="size-3.5" /> Pagamento seguro</span>
-              <span className="inline-flex items-center gap-1"><Smartphone className="size-3.5" /> Acesso imediato</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Garantia */}
-      <section className="px-5 py-14">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 rounded-[2rem] border-2 border-accent/40 bg-card p-8 text-center sm:p-12 md:flex-row md:text-left">
-          <div className="grid size-32 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <div className="text-center">
-              <ShieldCheck className="mx-auto size-10" />
-              <p className="mt-1 text-xs font-extrabold uppercase">7 dias</p>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold">Conheça o guia por 7 dias, sem ficar no escuro.</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Você tem 7 dias após a compra para conhecer o material. Se decidir que ele não é para você, pode solicitar o reembolso pela plataforma de pagamento, conforme a garantia informada no checkout.
-            </p>
           </div>
         </div>
       </section>
